@@ -128,10 +128,12 @@ class GdlOnSave(sublime_plugin.EventListener):
 	"""
 	def on_post_save_async(self, view):
 		# check if the project has the setting
-		if view.window().project_data().get("convert_on_save", False):
+		window = view.window()
+		project = window.project_data() if window else None
+		if project and project.get("convert_on_save", False):
 			# only get active when the user edited a GDL file
 			if view.match_selector(0, "source.gdl"):
-				view.window().run_command('libpart_build', {"on_post_save_state": True})
+				window.run_command('libpart_build', {"on_post_save_state": True})
 
 
 ############################################################################
